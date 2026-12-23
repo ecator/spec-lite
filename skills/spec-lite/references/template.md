@@ -1,0 +1,62 @@
+# Module Spec Reference Template & Style Guide
+
+Use this file as a **flexible reference**, not a rigid fill-in-the-blanks form. Adapt section headings freely to fit the module's nature (backend service, UI component, CLI tool, library, pipeline) while preserving the **four required elements** (Scope & Non-Goals, Core Design & Contracts, Verification, Decisions) and high signal density.
+
+---
+
+## Reference Skeleton (`docs/specs/<module>.md`)
+
+```markdown
+# <Module Name>
+
+> **Code**: `src/<module>/` (or primary entry files)
+
+## Scope & Non-Goals
+<1–3 sentences stating the module's core responsibility and role in the system.>
+
+**Non-Goals**:
+- <Explicitly state adjacent concerns handled elsewhere or intentionally excluded>
+
+## <Core Design & Contracts — rename/organize freely for the domain>
+<Define only high-signal contracts, schemas, state transitions, and non-obvious invariants.
+Prefer compact type signatures, tables, or short bulleted rules over prose.>
+
+## Verification
+- **Run**: `<exact test or check command, if applicable>`
+- <Observable acceptance behaviors and critical edge-case invariants>
+
+## Decisions
+- `YYYY-MM`: <Choice made> — <Why it was chosen and what trade-off/alternative was rejected>.
+```
+
+---
+
+## Adapting Headings by Module Type
+
+Keep headings natural for the code being specified; omit anything irrelevant:
+
+| Module Type | Suggested Middle Section Headings |
+| :--- | :--- |
+| **Backend / Service** | `API & Schemas`, `Domain Invariants & Error Semantics` |
+| **Frontend / UI** | `Component Contract (Props & Events)`, `State & Interaction Rules` |
+| **CLI / Tooling** | `Commands, Flags & Exit Codes`, `Config & I/O Behavior` |
+| **Core Library / Engine** | `Public API & Types`, `Algorithmic Constraints & Complexity` |
+
+---
+
+## Anti-Slop Guide (What to Cut vs. Keep)
+
+Target **40–150 lines** (1–2 minutes for a human reviewer to scan). Apply these rules strictly:
+
+1. **No Code Narration**:
+   - *Bad*: "The `login` function receives an email and password, queries the database for the user record, hashes the password using bcrypt, and returns an error if they do not match."
+   - *Good*: "Failed password checks return identical generic `401` timing/payload as unknown emails to prevent account enumeration; lock account for 15m after 5 consecutive failures."
+2. **No Placeholder Sections**:
+   - *Bad*: `## Database Schema\nN/A — this module is stateless.`
+   - *Good*: *(Omit the section completely.)*
+3. **Contracts Over Prose**:
+   - *Bad*: Three paragraphs describing request fields in English sentences.
+   - *Good*: A 10-line TypeScript interface, JSON schema snippet, or compact field/constraint table.
+4. **Why Over What in Decisions**:
+   - *Bad*: `- 2026-12: Added JWT token authentication.` (Git log already says *what* happened.)
+   - *Good*: `- 2026-12: Short-lived stateless JWT (15m) + rotating DB refresh tokens — avoids Redis dependency at the edge gateway while retaining revocation on logout.`
