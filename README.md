@@ -1,8 +1,9 @@
-# spec-lite
-
-English | [简体中文](./README.zh-CN.md)
-
-**Minimalist, Git-native Spec-Driven Development (SDD) skill for frontier coding agents.**
+<div align="center">
+  <img src="./assets/icon.svg" alt="spec-lite" width="96" height="96" />
+  <h1>spec-lite</h1>
+  <p><strong>Minimalist, Git-native Spec-Driven Development (SDD) skill for frontier coding agents.</strong></p>
+  <p>English | <a href="./README.zh-CN.md">简体中文</a></p>
+</div>
 
 Most SDD frameworks (Spec-Kit, OpenSpec, Kiro) were built as heavy harnesses to compensate for earlier-generation LLMs—introducing bespoke CLIs, rigid syntax rules (like EARS `WHEN ... THE SYSTEM SHALL ...`), parallel `changes/` delta directories, and multi-file markdown pipelines (`requirements.md` + `design.md` + `tasks.md`). With modern frontier models, heavy ceremony creates **AI prose bloat**, **context pollution**, and **human review fatigue**.
 

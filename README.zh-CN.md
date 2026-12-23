@@ -1,8 +1,9 @@
-# spec-lite
-
-[English](./README.md) | 简体中文
-
-**面向新一代前沿 Coding Agent 的极简、Git 原生规格驱动开发（SDD）Skill。**
+<div align="center">
+  <img src="./assets/icon.svg" alt="spec-lite" width="96" height="96" />
+  <h1>spec-lite</h1>
+  <p><strong>面向新一代前沿 Coding Agent 的极简、Git 原生规格驱动开发（SDD）Skill。</strong></p>
+  <p><a href="./README.md">English</a> | 简体中文</p>
+</div>
 
 市面上主流的 SDD 框架（如 Spec-Kit、OpenSpec、Kiro）大多诞生于早期大模型能力不足的阶段，本质上是沉重的“补偿性 Harness”——它们引入了专用 CLI、死板的语法句式（如 EARS `WHEN ... THE SYSTEM SHALL ...`）、繁琐的 `changes/` 差分目录，以及动辄上千行的多文件流水线（`requirements.md` + `design.md` + `tasks.md`）。在今天强大的大模型面前，过度复杂的仪式感反而会导致 **AI 八股文泛滥**、**上下文污染** 和 **人工审阅疲劳**。
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>spec-lite</title>
+  <defs>
+    <linearGradient id="sl-bg" x1="32" y1="16" x2="480" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="50%" stop-color="#0D1424"/>
+      <stop offset="100%" stop-color="#080D1A"/>
+    </linearGradient>
+    <radialGradient id="sl-glow-top" cx="160" cy="100" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#080D1A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sl-glow-bot" cx="384" cy="380" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#080D1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sl-rim" x1="32" y1="16" x2="480" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#475569" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="sl-flap" x1="288" y1="88" x2="384" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="sl-gate" x1="200" y1="348" x2="424" y2="266" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight-obsidian squircle badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#sl-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#sl-glow-top)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#sl-glow-bot)"/>
+  <rect x="19" y="19" width="474" height="474" rx="109" stroke="url(#sl-rim)" stroke-width="6"/>
+
+  <!-- Folded corner accent flap -->
+  <path d="M288 88 L384 184 H316 C300.536 184 288 171.464 288 156 V88 Z" fill="url(#sl-flap)"/>
+
+  <!-- Minimalist open module spec frame -->
+  <path d="M240 424 H164 C141.909 424 124 406.091 124 384 V128 C124 105.909 141.909 88 164 88 H288 L384 184 V224" stroke="#F8FAFC" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- High-signal spec elements (Scope & Core Contracts) -->
+  <rect x="180" y="166" width="68" height="28" rx="14" fill="#38BDF8"/>
+  <rect x="180" y="234" width="144" height="28" rx="14" fill="#F8FAFC"/>
+
+  <!-- Git commit node flowing into the Single Hard Gate checkmark -->
+  <path d="M236 334 H274 L316 378 L420 266" stroke="url(#sl-gate)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="212" cy="334" r="22" fill="#0D1424" stroke="#38BDF8" stroke-width="20"/>
+</svg>
