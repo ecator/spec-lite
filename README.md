@@ -6,7 +6,7 @@ English | [简体中文](./README.zh-CN.md)
 
 Most SDD frameworks (Spec-Kit, OpenSpec, Kiro) were built as heavy harnesses to compensate for earlier-generation LLMs—introducing bespoke CLIs, rigid syntax rules (like EARS `WHEN ... THE SYSTEM SHALL ...`), parallel `changes/` delta directories, and multi-file markdown pipelines (`requirements.md` + `design.md` + `tasks.md`). With modern frontier models, heavy ceremony creates **AI prose bloat**, **context pollution**, and **human review fatigue**.
 
-`spec-lite` strips SDD down to its irreducible core: **in-place module specs (`docs/specs/<module>.md`), a single pre-code approval gate, high-signal anti-slop rules, and automatic post-build sync.** Everything else is left to the model's runtime intelligence and your project's own conventions.
+`spec-lite` strips SDD down to its irreducible core: **in-place module specs under `docs/specs/` (scaling cleanly from flat files to grouped folders, plus optional `docs/architecture.md`), a single pre-code approval gate, high-signal anti-slop rules, and automatic post-build sync.** Everything else is left to the model's runtime intelligence and your project's own conventions.
 
 ---
 
@@ -15,7 +15,7 @@ Most SDD frameworks (Spec-Kit, OpenSpec, Kiro) were built as heavy harnesses to 
 | Dimension | Heavy SDD Harnesses | Plain Chat Plan Mode | `spec-lite` |
 | :--- | :--- | :--- | :--- |
 | **Setup & Tooling** | Custom CLI (`init`, `archive`, 5–8 slash commands) | Zero setup | **Zero CLI, single unified Agent Skill** |
-| **Artifact Persistence** | Multi-file trees & delta folders that cause review fatigue | Ephemeral (vanishes when chat ends) | **Living `docs/specs/<module>.md` tracked by Git** |
+| **Artifact Persistence** | Multi-file trees & delta folders that cause review fatigue | Ephemeral (vanishes when chat ends) | **Living specs in `docs/specs/` (plus optional `docs/architecture.md`), tracked by Git** |
 | **Task Breakdown** | Static `tasks.md` micromanagement on disk | Runtime agent todos | **Runtime agent todos (kept out of specs)** |
 | **Template Style** | Rigid headers & mandatory grammar | Unstructured | **4 required elements, flexible domain headings, strict anti-slop** |
 | **Human Gate** | 3–5 sequential approval stops | Ad-hoc | **Single hard gate on clean `git diff` before coding** |
@@ -24,10 +24,25 @@ Most SDD frameworks (Spec-Kit, OpenSpec, Kiro) were built as heavy harnesses to 
 
 ## Core Design
 
-### 1. In-Place Module Specs (`docs/specs/<module>.md`)
-Specs are organized by business or functional module under `docs/specs/<module>.md` and **updated in-place** as features evolve:
-- **Git is your changelog**: No `changes/` delta folders or manual archiving steps. Inspect `git diff` before coding and `git log -p` for historical evolution.
-- **Zero extra files**: No mandatory `README.md` index or manifest inside `docs/specs/`.
+### 1. In-Place Module Specs & Adaptive Layout (`docs/specs/` + Optional `docs/architecture.md`)
+Specs live under `docs/specs/`, **updated in-place** as features evolve, and scale naturally with project complexity:
+- **Flat by default, grouped on demand**: Small-to-medium projects stay flat (`docs/specs/<module>.md`). Multi-package monorepos or large domains add at most one grouping level (`docs/specs/<group>/<module>.md`, matching apps, packages, or split sub-domains)—never deep folder mazes or single-file wrapper folders.
+- **Pure `docs/specs/` + optional `docs/architecture.md`**: `docs/specs/` contains strictly module specs. When a complex multi-module project needs a system-wide topology map and cross-cutting invariants, it lives outside at `docs/architecture.md` so global overview docs never mix with module files.
+- **Git is your changelog & zero index boilerplate**: No `changes/` delta folders, manual archive commands, or mandatory `README.md` manifests—agents discover `docs/specs/**/*.md` recursively, and `git diff` / `git log -p` track all history.
+
+```text
+# Small / Early Project (flat by default)      # Complex / Monorepo Project (grouped on demand)
+docs/                                          docs/
+└── specs/                                     ├── architecture.md          # Optional global topology & invariants
+    ├── auth.md                                └── specs/
+    └── billing.md                                 ├── api/
+                                                   │   └── auth.md
+                                                   ├── billing/
+                                                   │   ├── invoicing.md
+                                                   │   └── webhooks.md
+                                                   └── web/
+                                                       └── checkout.md
+```
 
 ### 2. Four Required Elements, Flexible Headings (No `tasks.md`)
 `spec-lite` separates **timeless module truth** from **transient execution steps**. Specs never contain step-by-step coding checklists; instead, the built-in reference template guides the agent to adapt headings naturally (API service, UI component, CLI, library) while covering four core elements in a **1–2 minute read (~40–150 lines)**:
@@ -46,7 +61,7 @@ flowchart TD
 
     Triage -->|"Yes"| Clarify{"2. High-impact ambiguity?"}
     Clarify -->|"Yes"| Ask["Ask up to 3 focused questions"]
-    Ask --> Spec["3. Create or update docs/specs/*.md in-place"]
+    Ask --> Spec["3. Update docs/specs/ in-place (+ docs/architecture.md if boundaries shift)"]
     Clarify -->|"No"| Spec
 
     Spec --> Gate{"Single Hard Gate: Human approves git diff?"}
@@ -57,8 +72,8 @@ flowchart TD
 ```
 
 ### 4. Smart Cold-Start & Granularity
-- **Existing Codebases (Brownfield)**: *Touch-to-bootstrap*. When modifying an undocumented module, `spec-lite` extracts only that module's baseline plus your target change—no unwanted full-repo doc dump unless you explicitly ask for one.
-- **New Projects (Greenfield)**: *Coarse-to-fine*. Starts with 1–3 coarse module specs (or a single `core.md`), splitting only when responsibilities diverge or a file outgrows ~150–200 lines.
+- **Existing Codebases (Brownfield)**: *Touch-to-bootstrap*. When modifying an undocumented module, `spec-lite` extracts only that module's baseline plus your target change—no unwanted full-repo doc dump or `docs/architecture.md` unless you explicitly ask for one.
+- **New Projects (Greenfield)**: *Coarse-to-fine*. Starts flat with 1–3 coarse module specs (or a single `core.md`) and no `docs/architecture.md`. Splits into peer files or `<domain>/*.md` subfolders—and introduces `docs/architecture.md` when needed—only as files outgrow ~150–200 lines or cross-module topology becomes complex.
 
 ---
 
@@ -78,7 +93,7 @@ Bind `spec-lite` and your project conventions into `AGENTS.md` (or `CLAUDE.md`) 
 
 ```text
 Create or update AGENTS.md (or CLAUDE.md if already used in this repo) with concise, high-signal project rules:
-1. Declare that this project uses the `spec-lite` skill for Spec-Driven Development (SDD), maintaining living module specs in `docs/specs/<module>.md`.
+1. Declare that this project uses the `spec-lite` skill for Spec-Driven Development (SDD), maintaining living module specs under `docs/specs/` (flat `<module>.md` by default or grouped `<group>/<module>.md` as complexity grows, plus optional `docs/architecture.md` for global system architecture).
 2. Document our core tech stack, architectural boundaries, coding conventions, and verification/test commands (infer from the current codebase, supplemented by: [optional: fill in your stack & conventions for new projects]).
 3. Preserve any existing rules without adding bloated boilerplate.
 ```

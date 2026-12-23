@@ -4,7 +4,7 @@ Use this file as a **flexible reference**, not a rigid fill-in-the-blanks form. 
 
 ---
 
-## Reference Skeleton (`docs/specs/<module>.md`)
+## Module Spec Skeleton (`docs/specs/<module>.md` or `docs/specs/<group>/<module>.md`)
 
 ```markdown
 # <Module Name>
@@ -41,6 +41,22 @@ Keep headings natural for the code being specified; omit anything irrelevant:
 | **Frontend / UI** | `Component Contract (Props & Events)`, `State & Interaction Rules` |
 | **CLI / Tooling** | `Commands, Flags & Exit Codes`, `Config & I/O Behavior` |
 | **Core Library / Engine** | `Public API & Types`, `Algorithmic Constraints & Complexity` |
+
+---
+
+## Optional System Overview (`docs/architecture.md`)
+
+*Maintain only for complex multi-module or monorepo projects (or when explicitly requested). Keep `docs/specs/` exclusively for module specs, and never duplicate per-module contracts here.*
+
+```markdown
+# System Architecture
+
+## Topology & Module Map
+<Compact Mermaid diagram or table mapping top-level modules/packages, responsibilities, and dependency direction.>
+
+## Cross-Cutting Invariants
+<System-wide rules only: e.g., layer dependency rules, auth context propagation, error envelope, transaction/event boundaries.>
+```
 
 ---
 
