@@ -48,7 +48,7 @@ docs/                                          docs/
 ### 2. Four Required Elements, Flexible Headings (No `tasks.md`)
 `spec-lite` separates **timeless module truth** from **transient execution steps**. Specs never contain step-by-step coding checklists; instead, the built-in reference template guides the agent to adapt headings naturally (API service, UI component, CLI, library) while covering four core elements in a **1–2 minute read (~40–150 lines)**:
 1. **Scope & Non-Goals** (with a top pointer to primary source paths)
-2. **Core Design & Contracts** (interfaces, schemas, state rules, and non-obvious invariants)
+2. **Core Design & Contracts** (interfaces, schemas, state rules, and non-obvious invariants—using compact types, tables, or Mermaid diagrams instead of prose)
 3. **Verification** (runnable test commands and observable acceptance checks)
 4. **Decisions (ADR-Lite)** (concise bottom bullets recording *why* key trade-offs were made)
 

@@ -68,7 +68,7 @@ Follow this five-step rhythm for development requests:
 Do not force rigid section titles across different domains—name and organize sections naturally for the module type (e.g., HTTP API, UI component, CLI command, state store, data pipeline, algorithm). Every module spec under `docs/specs/` must cover four core elements:
 
 1. **Scope & Non-Goals**: Top pointer to primary code paths, a 1–3 sentence responsibility summary, and explicit **Non-Goals** (what lives outside this module).
-2. **Core Design & Contracts**: Public interfaces, data schemas, state transitions, or non-obvious domain invariants. Prefer compact type definitions, tables, or brief flows over prose paragraphs.
+2. **Core Design & Contracts**: Public interfaces, data schemas, state transitions, or non-obvious domain invariants. Prefer compact type definitions, tables, or Mermaid diagrams (for state lifecycles, async sequences, or topologies) over prose paragraphs.
 3. **Verification**: Concrete, observable acceptance checks, critical edge cases, and test/validation commands. Do not enforce verbose EARS boilerplate (`WHEN ... THE SYSTEM SHALL ...`).
 4. **Decisions (ADR-Lite)**: Concise bottom bullets (`- YYYY-MM: Decision — Rationale / trade-off`) preserving *why* non-obvious architectural choices were made.
 
@@ -77,4 +77,5 @@ Do not force rigid section titles across different domains—name and organize s
 ### Anti-Slop Guardrails (Mandatory)
 - **High signal only**: Record decisions, contracts, invariants, and gotchas—never narrate obvious control flow or repeat what a 10-second code read already shows.
 - **Omit empty sections**: If a module has no persistent data model or external API, omit that subsection entirely. Never write `"None"`, `"N/A"`, or filler text to satisfy a template.
+- **Diagrams replace prose, never pad it**: Use a compact Mermaid diagram (~5–15 nodes) only when visual structure clarifies state machines, multi-party sequences, or non-trivial topologies faster than text. Never draw trivial linear CRUD flows or duplicate the same flow in both prose and diagram; quote node labels containing special characters (e.g., `["POST /refresh (401)"]`) so Markdown previews render cleanly.
 - **Keep it scannable**: Aim for a **1–2 minute human read** (~40–150 lines for a typical module).

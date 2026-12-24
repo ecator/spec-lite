@@ -19,7 +19,7 @@ Use this file as a **flexible reference**, not a rigid fill-in-the-blanks form. 
 
 ## <Core Design & Contracts — rename/organize freely for the domain>
 <Define only high-signal contracts, schemas, state transitions, and non-obvious invariants.
-Prefer compact type signatures, tables, or short bulleted rules over prose.>
+Prefer compact type signatures, tables, compact Mermaid diagrams (for non-trivial state machines, async sequences, or topologies), or short bulleted rules over prose.>
 
 ## Verification
 - **Run**: `<exact test or check command, if applicable>`
@@ -73,6 +73,9 @@ Target **40–150 lines** (1–2 minutes for a human reviewer to scan). Apply th
 3. **Contracts Over Prose**:
    - *Bad*: Three paragraphs describing request fields in English sentences.
    - *Good*: A 10-line TypeScript interface, JSON schema snippet, or compact field/constraint table.
-4. **Why Over What in Decisions**:
+4. **High-Signal Mermaid Only (No Diagram Slop)**:
+   - *Bad*: A `Client -> Controller -> Service -> DB` flowchart for standard CRUD, or repeating a prose explanation as a 40-node diagram.
+   - *Good*: A compact (~5–15 node) `stateDiagram-v2`, `sequenceDiagram`, or `flowchart` *replacing* paragraphs of prose for non-trivial lifecycles, async handshakes, or module topologies (quote labels containing `()`, `/`, or `:` to avoid broken rendering).
+5. **Why Over What in Decisions**:
    - *Bad*: `- 2026-12: Added JWT token authentication.` (Git log already says *what* happened.)
    - *Good*: `- 2026-12: Short-lived stateless JWT (15m) + rotating DB refresh tokens — avoids Redis dependency at the edge gateway while retaining revocation on logout.`
